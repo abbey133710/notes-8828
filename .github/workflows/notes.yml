@@ -1,0 +1,14 @@
+name: notes
+on: workflow_dispatch
+permissions:
+  issues: write
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh issue edit 7 --repo ${{ github.repository }} --add-label notes --add-assignee abbey133710
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: gh issue close 7 --repo ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}
